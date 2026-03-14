@@ -3,120 +3,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aussie 4WD & Towing Survey | Project OTIS-Link</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <title>GWM & Tank | OTIS-Link Survey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-green: #39FF14;
-            --dark-bg: #121212;
-            --card-bg: #1e1e1e;
-            --text-gray: #b0b0b0;
+            --brand-green: #39FF14;
+            --bg-dark: #0f1115;
+            --card-bg: #1a1d23;
+            --accent-gray: #2c313a;
+            --text-main: #ffffff;
+            --text-dim: #9ca3af;
         }
+        * { box-sizing: border-box; transition: all 0.2s ease; }
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--dark-bg);
-            color: white;
-            line-height: 1.6;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
             margin: 0;
             padding: 20px;
+            display: flex;
+            justify-content: center;
         }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
+        .container { width: 100%; max-width: 600px; padding-bottom: 50px; }
+        header { text-align: center; margin-bottom: 40px; margin-top: 20px; }
+        h1 { font-size: 2rem; font-weight: 800; margin-bottom: 12px; line-height: 1.2; }
+        .brand-text { color: var(--brand-green); }
+        .subtitle { color: var(--text-dim); font-size: 0.95rem; line-height: 1.5; }
+        
+        .card {
             background: var(--card-bg);
-            padding: 40px;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h3 { font-size: 1.1rem; color: var(--brand-green); margin-top: 0; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+        p.question-text { font-weight: 600; margin-bottom: 18px; font-size: 1.05rem; }
+        
+        label {
+            display: flex;
+            align-items: center;
+            background: var(--accent-gray);
+            padding: 16px;
             border-radius: 12px;
-            border: 1px solid #333;
-        }
-        h1 { color: var(--primary-green); margin-bottom: 10px; }
-        p.intro { color: var(--text-gray); margin-bottom: 30px; }
-        .section { margin-bottom: 40px; border-bottom: 1px solid #333; padding-bottom: 20px; }
-        h3 { color: var(--primary-green); font-size: 1.2rem; }
-        .question { margin-bottom: 20px; }
-        label { display: block; margin-bottom: 10px; cursor: pointer; }
-        input[type="radio"], input[type="checkbox"] { margin-right: 10px; accent-color: var(--primary-green); }
-        textarea { width: 100%; background: #2a2a2a; border: 1px solid #444; color: white; padding: 10px; border-radius: 5px; }
-        button {
-            background: var(--primary-green);
-            color: black;
-            border: none;
-            padding: 15px 30px;
-            font-weight: bold;
-            font-size: 1rem;
-            border-radius: 8px;
+            margin-bottom: 12px;
             cursor: pointer;
-            width: 100%;
-            transition: transform 0.2s;
+            border: 1.5px solid transparent;
         }
-        button:hover { transform: scale(1.02); background: #32cd10; }
-        .footer { text-align: center; color: var(--text-gray); font-size: 0.8rem; margin-top: 20px; }
+        label:hover { background: #363c47; }
+        input[type="radio"], input[type="checkbox"] {
+            width: 20px; height: 20px; margin-right: 15px; accent-color: var(--brand-green);
+        }
+        input:checked + span { color: var(--brand-green); font-weight: 600; }
+        label:has(input:checked) { border-color: var(--brand-green); background: rgba(57, 255, 20, 0.05); }
+
+        textarea {
+            width: 100%; background: var(--accent-gray); border: none; border-radius: 12px;
+            padding: 15px; color: white; font-family: inherit; font-size: 1rem;
+            resize: vertical; margin-top: 10px;
+        }
+        button {
+            background: var(--brand-green);
+            color: #000;
+            border: none;
+            width: 100%;
+            padding: 20px;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 20px rgba(57, 255, 20, 0.3);
+        }
+        button:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(57, 255, 20, 0.4); }
+        .footer { text-align: center; margin-top: 30px; color: var(--text-dim); font-size: 0.8rem; opacity: 0.6; }
+
+        /* 动画效果 */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .card { animation: fadeIn 0.5s ease forwards; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>G'day Aussie 4WD Owners!</h1>
-    <p class="intro">We're researching smart system enhancements (OTIS-Link) for GWM, Tank, and BYD. Share your frustrations and help us push for a better "Smart-Link" fix.</p>
+    <header>
+        <h1>G'day <span class="brand-text">Aussie 4WD</span> Owners!</h1>
+        <p class="subtitle">Help us define the future of smart touring for GWM & Tank. Share your frustrations and we'll push for a better "Smart-Link" fix.</p>
+    </header>
 
     <form action="https://formspree.io/f/mqeyljnj" method="POST">
         
-        <div class="section">
-            <h3>Part 1: Off-road Monitoring</h3>
+        <div class="card">
+            <h3>Part 1: Off-road Stats</h3>
             <div class="question">
-                <p>1. Do you feel the factory screen is lacking real-time info when off-roading?</p>
-                <label><input type="radio" name="q1" value="Yes" required> A. Yes, hate digging through menus.</label>
-                <label><input type="radio" name="q1" value="Okay but want more"> B. It’s alright, but want transmission temps & torque on one screen.</label>
-                <label><input type="radio" name="q1" value="Enough"> C. It does the job.</label>
-            </div>
-
-            <div class="question">
-                <p>2. Top 3 stats you want on a factory screen dashboard?</p>
-                <label><input type="checkbox" name="q2_Pitch_Roll" value="Yes"> Pitch & Roll (Inclinometer)</label>
-                <label><input type="checkbox" name="q2_Trans_Temp" value="Yes"> Transmission Temp (For Towing)</label>
-                <label><input type="checkbox" name="q2_Boost" value="Yes"> Boost Pressure</label>
-                <label><input type="checkbox" name="q2_Torque" value="Yes"> Real-time Torque % per wheel</label>
-                <label><input type="checkbox" name="q2_Tyre_Temp" value="Yes"> Precise Tyre Temp</label>
+                <p class="question-text">1. Is the factory screen lacking real-time info during off-roading?</p>
+                <label><input type="radio" name="q1" value="Yes" required><span>A. Yes, hate digging through menus.</span></label>
+                <label><input type="radio" name="q1" value="Want More"><span>B. It’s okay, but want oil temps/torque同屏.</span></label>
+                <label><input type="radio" name="q1" value="Enough"><span>C. It does the job.</span></label>
             </div>
         </div>
 
-        <div class="section">
-            <h3>Part 2: Towing Challenges</h3>
-            <div class="question">
-                <p>3. Common issues when using the 7-pin trailer plug?</p>
-                <label><input type="checkbox" name="q3_ACC" value="Yes"> Adaptive Cruise Control (ACC) forced OFF</label>
-                <label><input type="checkbox" name="q3_Error" value="Yes"> "Cruise Unavailable" errors</label>
-                <label><input type="checkbox" name="q3_BSM" value="Yes"> Blind Spot Monitoring errors</label>
-                <label><input type="checkbox" name="q3_Camera" value="Yes"> Reverse camera blocked by trailer</label>
-            </div>
-
-            <div class="question">
-                <p>4. Would you pay for integrated Trailer TPMS on the factory screen?</p>
-                <label><input type="radio" name="q4" value="Yes" required> Yes, hate aftermarket extra screens on dash.</label>
-                <label><input type="radio" name="q4" value="Maybe"> I'd consider it if integrated.</label>
-            </div>
+        <div class="card">
+            <p class="question-text">2. Top 3 stats for your dream dashboard?</p>
+            <label><input type="checkbox" name="q2_PitchRoll" value="Yes"><span>Pitch & Roll (Inclinometer)</span></label>
+            <label><input type="checkbox" name="q2_TransTemp" value="Yes"><span>Transmission Temp (For Towing)</span></label>
+            <label><input type="checkbox" name="q2_Boost" value="Yes"><span>Boost Pressure</span></label>
+            <label><input type="checkbox" name="q2_Torque" value="Yes"><span>Real-time Torque % per wheel</span></label>
+            <label><input type="checkbox" name="q2_TyreTemp" value="Yes"><span>Precise Tyre Temp</span></label>
         </div>
 
-        <div class="section">
-            <h3>Part 3: Market Value</h3>
-            <div class="question">
-                <p>5. Fair price for a Plug-and-Play module fixing all the above?</p>
-                <label><input type="radio" name="q5" value="$500-$800" required> $500 - $800 AUD</label>
-                <label><input type="radio" name="q5" value="$800-$1200"> $800 - $1,200 AUD</label>
-                <label><input type="radio" name="q5" value="$1200+"> $1,200 AUD+ (If UI is pro and stable)</label>
-            </div>
+        <div class="card">
+            <h3>Part 2: Towing Fixes</h3>
+            <p class="question-text">3. Any 7-pin plug issues?</p>
+            <label><input type="checkbox" name="q3_ACC" value="Yes"><span>Cruise Control (ACC) forced OFF</span></label>
+            <label><input type="checkbox" name="q3_Error" value="Yes"><span>"Cruise Unavailable" errors</span></label>
+            <label><input type="checkbox" name="q3_BSM" value="Yes"><span>Blind Spot Monitoring errors</span></label>
+            <label><input type="checkbox" name="q3_Cam" value="Yes"><span>Reverse camera blocked by trailer</span></label>
         </div>
 
-        <div class="question">
-            <p>Your Vehicle Model (e.g. Shanhai Cannon, Tank 500):</p>
-            <textarea name="vehicle_model" rows="2" placeholder="Tell us what you drive..."></textarea>
+        <div class="card">
+            <h3>Part 3: Value</h3>
+            <p class="question-text">4. Fair price for a Plug-and-Play module fixing all these?</p>
+            <label><input type="radio" name="q5" value="$500-800" required><span>$500 - $800 AUD</span></label>
+            <label><input type="radio" name="q5" value="$800-1200"><span>$800 - $1,200 AUD</span></label>
+            <label><input type="radio" name="q5" value="$1200+"><span>$1,200 AUD+ (If stable & pro)</span></label>
         </div>
 
-        <button type="submit">Submit Feedback to OTIS-Link Team</button>
+        <div class="card" style="background: transparent; border: 1px dashed var(--brand-green);">
+            <p class="question-text" style="color: var(--brand-green);">What rig do you drive?</p>
+            <textarea name="vehicle" rows="2" placeholder="e.g. Shanhai Cannon / Tank 500"></textarea>
+        </div>
+
+        <button type="submit">SUBMIT FEEDBACK</button>
     </form>
     
-    <div class="footer">
-        Project OTIS-Link | Designed for the Aussie Outback
-    </div>
+    <p class="footer">Project OTIS-Link | Designed for the Aussie Outback</p>
 </div>
 
 </body>
