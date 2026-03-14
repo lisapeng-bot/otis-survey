@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aussie 4WD & Towing Survey | Project OTIS-Link</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #39FF14;
+            --dark-bg: #121212;
+            --card-bg: #1e1e1e;
+            --text-gray: #b0b0b0;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid #333;
+        }
+        h1 { color: var(--primary-green); margin-bottom: 10px; }
+        p.intro { color: var(--text-gray); margin-bottom: 30px; }
+        .section { margin-bottom: 40px; border-bottom: 1px solid #333; padding-bottom: 20px; }
+        h3 { color: var(--primary-green); font-size: 1.2rem; }
+        .question { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 10px; cursor: pointer; }
+        input[type="radio"], input[type="checkbox"] { margin-right: 10px; accent-color: var(--primary-green); }
+        textarea { width: 100%; background: #2a2a2a; border: 1px solid #444; color: white; padding: 10px; border-radius: 5px; }
+        button {
+            background: var(--primary-green);
+            color: black;
+            border: none;
+            padding: 15px 30px;
+            font-weight: bold;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+        button:hover { transform: scale(1.02); background: #32cd10; }
+        .footer { text-align: center; color: var(--text-gray); font-size: 0.8rem; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>G'day Aussie 4WD Owners!</h1>
+    <p class="intro">We're researching smart system enhancements (OTIS-Link) for GWM, Tank, and BYD. Share your frustrations and help us push for a better "Smart-Link" fix.</p>
+
+    <form action="https://formspree.io/f/mqeyljnj" method="POST">
+        
+        <div class="section">
+            <h3>Part 1: Off-road Monitoring</h3>
+            <div class="question">
+                <p>1. Do you feel the factory screen is lacking real-time info when off-roading?</p>
+                <label><input type="radio" name="q1" value="Yes" required> A. Yes, hate digging through menus.</label>
+                <label><input type="radio" name="q1" value="Okay but want more"> B. It’s alright, but want transmission temps & torque on one screen.</label>
+                <label><input type="radio" name="q1" value="Enough"> C. It does the job.</label>
+            </div>
+
+            <div class="question">
+                <p>2. Top 3 stats you want on a factory screen dashboard?</p>
+                <label><input type="checkbox" name="q2_Pitch_Roll" value="Yes"> Pitch & Roll (Inclinometer)</label>
+                <label><input type="checkbox" name="q2_Trans_Temp" value="Yes"> Transmission Temp (For Towing)</label>
+                <label><input type="checkbox" name="q2_Boost" value="Yes"> Boost Pressure</label>
+                <label><input type="checkbox" name="q2_Torque" value="Yes"> Real-time Torque % per wheel</label>
+                <label><input type="checkbox" name="q2_Tyre_Temp" value="Yes"> Precise Tyre Temp</label>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>Part 2: Towing Challenges</h3>
+            <div class="question">
+                <p>3. Common issues when using the 7-pin trailer plug?</p>
+                <label><input type="checkbox" name="q3_ACC" value="Yes"> Adaptive Cruise Control (ACC) forced OFF</label>
+                <label><input type="checkbox" name="q3_Error" value="Yes"> "Cruise Unavailable" errors</label>
+                <label><input type="checkbox" name="q3_BSM" value="Yes"> Blind Spot Monitoring errors</label>
+                <label><input type="checkbox" name="q3_Camera" value="Yes"> Reverse camera blocked by trailer</label>
+            </div>
+
+            <div class="question">
+                <p>4. Would you pay for integrated Trailer TPMS on the factory screen?</p>
+                <label><input type="radio" name="q4" value="Yes" required> Yes, hate aftermarket extra screens on dash.</label>
+                <label><input type="radio" name="q4" value="Maybe"> I'd consider it if integrated.</label>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>Part 3: Market Value</h3>
+            <div class="question">
+                <p>5. Fair price for a Plug-and-Play module fixing all the above?</p>
+                <label><input type="radio" name="q5" value="$500-$800" required> $500 - $800 AUD</label>
+                <label><input type="radio" name="q5" value="$800-$1200"> $800 - $1,200 AUD</label>
+                <label><input type="radio" name="q5" value="$1200+"> $1,200 AUD+ (If UI is pro and stable)</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>Your Vehicle Model (e.g. Shanhai Cannon, Tank 500):</p>
+            <textarea name="vehicle_model" rows="2" placeholder="Tell us what you drive..."></textarea>
+        </div>
+
+        <button type="submit">Submit Feedback to OTIS-Link Team</button>
+    </form>
+    
+    <div class="footer">
+        Project OTIS-Link | Designed for the Aussie Outback
+    </div>
+</div>
+
+</body>
+</html>
